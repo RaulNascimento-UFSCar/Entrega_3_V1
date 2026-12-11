@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina(~{::corpo})}">
+<body><section th:fragment="corpo">
+    <h1>Moderação</h1>
+    <h2>Contas</h2>
+    <table class="table">
+        <thead><tr><th>ID</th><th>Nome público</th><th>Permissão</th></tr></thead>
+        <tbody><tr th:each="conta : ${contas}">
+            <td th:text="${conta.id}"></td><td th:text="${conta.nome}"></td>
+            <td th:text="${conta.administrador ? 'Administrador' : 'Usuário'}"></td>
+        </tr></tbody>
+    </table>
+    <h2>Anúncios</h2>
+    <p th:if="${#lists.isEmpty(anuncios)}">Nenhum anúncio cadastrado.</p>
+    <table class="table" th:unless="${#lists.isEmpty(anuncios)}">
+        <thead><tr><th>ID</th><th>Animal</th><th>Responsável</th><th>Situação</th></tr></thead>
+        <tbody><tr th:each="anuncio : ${anuncios}">
+            <td th:text="${anuncio.id}"></td><td th:text="${anuncio.nome}"></td>
+            <td th:text="${anuncio.responsavel}"></td>
+            <td th:text="${anuncio.situacao.name() == 'DISPONIVEL' ? 'Disponível' : 'Indisponível'}"></td>
+        </tr></tbody>
+    </table>
+</section></body></html>

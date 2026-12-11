@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo" class="py-4">
+    <h1 class="display-5 fw-bold mb-4">Animais à procura de um lar</h1>
+
+    <form class="row g-3 align-items-end mb-4" th:action="@{/}" method="get" th:object="${filtros}"
+          aria-label="Pesquisar animais">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label" for="nome">Nome do animal</label>
+            <input class="form-control" th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'"
+                   type="search" id="nome" th:field="*{nome}" maxlength="80">
+            <div class="invalid-feedback" th:errors="*{nome}"></div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label" for="especie">Espécie</label>
+            <select class="form-select" th:classappend="${#fields.hasErrors('especie')} ? 'is-invalid'"
+                    id="especie" th:field="*{especie}">
+                <option value="">Todas</option>
+                <option th:each="opcao : ${especies}" th:value="${opcao.name()}"
+                        th:text="#{${'animal.especie.' + opcao.name()}}">Gato</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{especie}"></div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label" for="sexo">Sexo</label>
+            <select class="form-select" th:classappend="${#fields.hasErrors('sexo')} ? 'is-invalid'"
+                    id="sexo" th:field="*{sexo}">
+                <option value="">Todos</option>
+                <option th:each="opcao : ${sexos}" th:value="${opcao.name()}"
+                        th:text="#{${'animal.sexo.' + opcao.name()}}">Fêmea</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{sexo}"></div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label" for="faixaEtaria">Faixa etária</label>
+            <select class="form-select" th:classappend="${#fields.hasErrors('faixaEtaria')} ? 'is-invalid'"
+                    id="faixaEtaria" th:field="*{faixaEtaria}">
+                <option value="">Todas</option>
+                <option th:each="opcao : ${faixasEtarias}" th:value="${opcao.name()}"
+                        th:text="#{${'animal.faixaEtaria.' + opcao.name()}}">Adulto</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{faixaEtaria}"></div>
+        </div>
+        <div class="col-12 d-flex flex-wrap gap-2">
+            <button class="btn btn-success" type="submit">Pesquisar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/}"
+               th:if="${filtros.filtrada or #fields.hasAnyErrors()}">Limpar filtros</a>
+        </div>
+    </form>
+
+    <div class="empty-state p-4 p-md-5 rounded-4 text-center" th:if="${gatos != null and #lists.isEmpty(gatos)}">
+        <h2 class="h4" th:text="${filtros.filtrada}
+            ? 'Nenhum animal atende aos critérios da pesquisa' : 'Ainda não há animais disponíveis'">
+            Ainda não há animais disponíveis
+        </h2>
+    </div>
+
+    <section class="row g-4" aria-label="Animais disponíveis" th:if="${gatos != null and !#lists.isEmpty(gatos)}">
+        <div class="col-12 col-md-6 col-lg-4" th:each="gato : ${gatos}">
+            <article class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <img th:if="${comFoto.contains(gato.id)}" class="img-fluid mb-3" loading="lazy"
+                         th:src="@{/gatos/{id}/foto(id=${gato.id},miniatura=true)}" th:alt="|Foto de ${gato.nome}|">
+                    <p th:unless="${comFoto.contains(gato.id)}" class="text-secondary">Sem foto</p>
+                    <h2 class="card-title h5 text-break" th:text="${gato.nome}">Nome do animal</h2>
+                    <ul class="list-inline small text-secondary mb-2">
+                        <li class="list-inline-item" th:text="#{${'animal.especie.' + gato.especie.name()}}">Gato</li>
+                        <li class="list-inline-item" th:if="${gato.sexo != null}"
+                            th:text="#{${'animal.sexo.' + gato.sexo.name()}}">Fêmea</li>
+                        <li class="list-inline-item" th:if="${gato.faixaEtaria != null}"
+                            th:text="#{${'animal.faixaEtaria.' + gato.faixaEtaria.name()}}">Adulto</li>
+                    </ul>
+                    <p class="card-text text-break" th:text="${gato.resumo}">Descrição breve</p>
+                    <a class="btn btn-outline-success" th:href="@{/gatos/{id}(id=${gato.id})}"
+                       th:attr="aria-label=|Conhecer ${gato.nome}|">Conhecer este animal</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</section>
+</body>
+</html>

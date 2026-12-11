@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo">
+    <h1>Meu perfil</h1>
+    <dl>
+        <dt>Nome público</dt>
+        <dd th:text="${perfil.nomeExibicao}"></dd>
+        <dt>Login</dt>
+        <dd th:text="${perfil.login}"></dd>
+    </dl>
+    <h2 class="h4">Editar perfil</h2>
+    <p class="alert alert-danger" role="alert" th:if="${erroPerfil}" th:text="${erroPerfil}"></p>
+    <form method="post" th:action="@{/perfil}">
+        <label for="nomeExibicao">Nome público</label>
+        <input class="form-control mb-3" id="nomeExibicao" name="nomeExibicao" th:value="${tentativa != null ? tentativa.nomeExibicao : perfil.nomeExibicao}" required>
+        <label for="login">Login</label>
+        <input class="form-control mb-3" id="login" name="login" th:value="${tentativa != null ? tentativa.login : perfil.login}" required>
+        <p>Ao mudar o login, entre novamente com o novo nome de usuário.</p>
+        <button class="btn btn-success" type="submit">Salvar alterações</button>
+    </form>
+    <h2 class="h4 mt-4">Trocar senha</h2>
+    <p>Use pelo menos 12 caracteres e até 72 bytes em UTF-8. Após a troca, entre novamente em cada dispositivo.</p>
+    <p class="alert alert-danger" role="alert" th:if="${erroSenha}" th:text="${erroSenha}"></p>
+    <form method="post" th:action="@{/perfil/senha}">
+        <label for="senhaAtual">Senha atual</label>
+        <input class="form-control mb-3" id="senhaAtual" name="senhaAtual" type="password" autocomplete="current-password" required>
+        <label for="novaSenha">Nova senha</label>
+        <input class="form-control mb-3" id="novaSenha" name="novaSenha" type="password" autocomplete="new-password" required>
+        <label for="confirmacao">Confirmar nova senha</label>
+        <input class="form-control mb-3" id="confirmacao" name="confirmacao" type="password" autocomplete="new-password" required>
+        <button class="btn btn-success" type="submit">Trocar senha</button>
+    </form>
+    <details class="mt-4" th:open="${erroExclusao != null}">
+        <summary class="text-danger">Excluir minha conta</summary>
+        <p>A exclusão é permanente e encerra suas sessões. Suas solicitações serão removidas e as vagas ativas serão liberadas.
+            Se você publicou animais, exclua antes todos os anúncios em <a th:href="@{/gatos/meus}">Meus anúncios</a>.</p>
+        <p class="alert alert-danger" th:if="${erroExclusao}" th:text="${erroExclusao}" role="alert"></p>
+        <form method="post" th:action="@{/perfil/excluir}">
+            <label for="senhaExclusao">Senha atual</label>
+            <input class="form-control mb-3" type="password" id="senhaExclusao" name="senhaAtual" autocomplete="current-password" required>
+            <label><input type="checkbox" name="confirmado" value="true" required> Confirmo a exclusão da minha conta.</label>
+            <a class="btn btn-outline-secondary" th:href="@{/perfil}">Cancelar</a>
+            <button class="btn btn-danger" type="submit">Excluir minha conta</button>
+        </form>
+    </details>
+</section>
+</body>
+</html>

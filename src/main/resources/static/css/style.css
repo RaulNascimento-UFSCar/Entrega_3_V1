@@ -1,0 +1,51 @@
+:root {
+    color-scheme: light;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fbfcfa;
+    color: #24332b;
+}
+
+main {
+    flex: 1;
+}
+
+.intro-text {
+    max-width: 42rem;
+}
+
+.empty-state {
+    background: #f0f6f1;
+    border: 1px solid #d8e8da;
+}
+
+.cat-mark {
+    font-size: 2rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #d48752;
+    outline-offset: 3px;
+}
+
+.form-control,
+.form-select,
+.form-check-input {
+    border: 2px solid #77867d;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: #236845;
+    outline: 2px solid #236845;
+    outline-offset: 2px;
+}

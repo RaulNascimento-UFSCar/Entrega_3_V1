@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+        <div>
+            <p class="text-uppercase fw-semibold text-success mb-1">Área do responsável</p>
+            <h1 class="h2 mb-0">Meus anúncios</h1>
+        </div>
+        <a class="btn btn-success" th:href="@{/gatos/novo}">Anunciar animal</a>
+    </div>
+
+    <div class="empty-state p-4 p-md-5 rounded-4 text-center" th:if="${#lists.isEmpty(anuncios)}">
+        <div class="cat-mark mb-3" aria-hidden="true">🐾</div>
+        <h2 class="h4">Você ainda não publicou anúncios</h2>
+        <p class="text-secondary">Publique um anúncio para apresentar um animal para adoção.</p>
+        <a class="btn btn-success" th:href="@{/gatos/novo}">Publicar primeiro anúncio</a>
+    </div>
+
+    <div class="row g-4" th:unless="${#lists.isEmpty(anuncios)}">
+        <div class="col-12 col-md-6 col-lg-4" th:each="anuncio : ${anuncios}">
+            <article class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                        <h2 class="card-title h4 mb-0 text-break" th:text="${anuncio.nome}">Nome do animal</h2>
+                        <span class="badge"
+                              th:classappend="${anuncio.disponivel} ? 'text-bg-success' : 'text-bg-secondary'"
+                              th:text="${anuncio.disponivel} ? 'Disponível' : 'Indisponível'">Disponível</span>
+                    </div>
+                    <p class="card-text text-secondary text-break" th:text="${anuncio.descricao}">Descrição do animal.</p>
+                    <dl class="row small mb-0">
+                        <dt class="col-5">Espécie</dt>
+                        <dd class="col-7" th:text="#{${'animal.especie.' + anuncio.especie.name()}}">Gato</dd>
+                        <dt class="col-5">Faixa etária</dt>
+                        <dd class="col-7" th:text="${anuncio.faixaEtaria}">Não informada</dd>
+                        <dt class="col-5">Sexo</dt>
+                        <dd class="col-7" th:text="${anuncio.sexo}">Não informado</dd>
+                        <dt class="col-5">Cadastro (UTC)</dt>
+                        <dd class="col-7" th:text="${#temporals.format(anuncio.dataCadastro, 'dd/MM/yyyy HH:mm')}">Data</dd>
+                        <dt class="col-5">Contato</dt>
+                        <dd class="col-7 text-break" th:text="${anuncio.contato} ?: 'Não informado'">Não informado</dd>
+                        <dt class="col-5">Autorização do contato</dt>
+                        <dd class="col-7 mb-0"
+                            th:text="${anuncio.autorizaContato} ? 'Autorizado' : 'Não autorizado'">Não autorizado</dd>
+                    </dl>
+                    <details class="mt-3">
+                        <summary>Gerenciar contato</summary>
+                        <form method="post" class="mt-2" th:action="@{/gatos/{id}/contato(id=${anuncio.id})}">
+                            <label class="form-label" th:for="|contato-${anuncio.id}|">Contato para autorizar</label>
+                            <input class="form-control" type="text" name="contato" maxlength="254" required
+                                   th:id="|contato-${anuncio.id}|" th:value="${anuncio.contato}">
+                            <div class="form-check my-2">
+                                <input type="checkbox" class="form-check-input" name="autorizado" value="true"
+                                       th:id="|autorizar-${anuncio.id}|" required>
+                                <label class="form-check-label" th:for="|autorizar-${anuncio.id}|">Autorizo a exibição deste contato somente a usuários com uma solicitação de interesse ativa neste anúncio</label>
+                            </div>
+                            <button class="btn btn-success btn-sm" name="acao" value="SALVAR">Salvar contato</button>
+                        </form>
+                        <form method="post" class="mt-3" th:if="${anuncio.contato != null}"
+                              th:action="@{/gatos/{id}/contato(id=${anuncio.id})}">
+                            <p class="small">Revogar a autorização ou remover o contato retira o anúncio do catálogo e encerra os interesses ativos.</p>
+                            <button class="btn btn-outline-secondary btn-sm" name="acao" value="REVOGAR"
+                                    th:if="${anuncio.autorizaContato}">Revogar autorização</button>
+                            <button class="btn btn-outline-secondary btn-sm" name="acao" value="REMOVER">Remover contato</button>
+                        </form>
+                    </details>
+                    <form class="mt-3" method="post" th:action="@{/gatos/{id}/disponibilidade(id=${anuncio.id})}">
+                        <p class="small mb-1" th:if="${anuncio.disponivel}">Retirar o anúncio encerra os interesses ativos.</p>
+                        <button class="btn btn-outline-secondary" type="submit" name="destino"
+                                th:value="${anuncio.disponivel ? 'INDISPONIVEL' : 'DISPONIVEL'}"
+                                th:text="${anuncio.disponivel ? 'Retirar do catálogo' : 'Republicar anúncio'}"></button>
+                    </form>
+                    <a class="btn btn-outline-success mt-3" th:href="@{/gatos/{id}/interesses/recebidos(id=${anuncio.id})}">Solicitações recebidas</a>
+                    <form class="mt-3" method="post" enctype="multipart/form-data"
+                          th:action="@{/gatos/{id}/foto(id=${anuncio.id})}">
+                        <label class="form-label" th:for="|foto-${anuncio.id}|">Foto do animal (JPEG ou PNG)</label>
+                        <input class="form-control" type="file" name="arquivo" accept="image/jpeg,image/png"
+                               th:id="|foto-${anuncio.id}|" required>
+                        <button class="btn btn-outline-success mt-2" type="submit">Salvar ou substituir foto</button>
+                    </form>
+                    <form class="mt-2" method="post" th:action="@{/gatos/{id}/foto/remover(id=${anuncio.id})}">
+                        <button class="btn btn-outline-secondary" type="submit">Remover foto</button>
+                    </form>
+                    <a class="btn btn-outline-success mt-3" th:href="@{/gatos/{id}/editar(id=${anuncio.id})}"
+                       th:attr="aria-label=|Editar anúncio de ${anuncio.nome}|">Editar anúncio</a>
+                    <details class="mt-3">
+                        <summary class="text-danger">Excluir anúncio</summary>
+                        <p class="mt-2">Excluir o anúncio de <strong th:text="${anuncio.nome}"></strong>?
+                            A foto e todas as solicitações deste anúncio também serão excluídas.</p>
+                        <form method="post" th:action="@{/gatos/{id}/excluir(id=${anuncio.id})}">
+                            <a class="btn btn-outline-secondary" th:href="@{/gatos/meus}">Cancelar</a>
+                            <button class="btn btn-danger" type="submit" name="confirmado" value="true">Confirmar exclusão</button>
+                        </form>
+                    </details>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+</body>
+</html>

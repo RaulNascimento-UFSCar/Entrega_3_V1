@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo">
+    <h1 class="h2">Meus interesses</h1>
+    <p th:if="${#lists.isEmpty(solicitacoes)}">Você ainda não registrou interesse em um animal.</p>
+    <div th:unless="${#lists.isEmpty(solicitacoes)}" class="table-responsive">
+        <table class="table">
+            <thead><tr><th scope="col">Animal</th><th scope="col">Data (UTC)</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead>
+            <tbody><tr th:each="item : ${solicitacoes}">
+                <td th:text="${item.titulo}"></td>
+                <td th:text="${#temporals.format(item.criadoEm, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${item.encerradoEm == null ? 'Ativa' : 'Encerrada'}"></td>
+                <td>
+                    <a class="btn btn-outline-success btn-sm mb-2" th:if="${item.encerradoEm == null}"
+                       th:href="@{/interesses/{id}/contato(id=${item.id})}">Ver contato</a>
+                    <form th:if="${item.encerradoEm == null}" method="post"
+                          th:action="@{/interesses/{id}/cancelar(id=${item.id})}">
+                        <button class="btn btn-outline-secondary btn-sm" type="submit"
+                                th:attr="aria-label=|Cancelar interesse em ${item.titulo}|">Cancelar interesse</button>
+                    </form>
+                </td>
+            </tr></tbody>
+        </table>
+    </div>
+    <a class="btn btn-outline-secondary" th:href="@{/}">Catálogo</a>
+</section>
+</body></html>

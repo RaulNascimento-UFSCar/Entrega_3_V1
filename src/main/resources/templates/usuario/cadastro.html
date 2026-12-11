@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo" class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="h2 mb-2">Criar sua conta</h1>
+                <p class="text-secondary mb-4">Cadastre-se para publicar e gerenciar seus anúncios.</p>
+
+                <form th:action="@{/usuarios/cadastro}" th:object="${form}" method="post">
+                    <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+                        <p class="mb-1" th:each="erroGlobal : ${#fields.globalErrors()}"
+                           th:text="${erroGlobal}">Não foi possível criar a conta.</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="nomeExibicao">Como seu nome aparecerá</label>
+                        <input class="form-control" th:classappend="${#fields.hasErrors('nomeExibicao')} ? ' is-invalid'"
+                               id="nomeExibicao" th:field="*{nomeExibicao}" type="text"
+                               maxlength="100" autocomplete="name" required autofocus>
+                        <div class="invalid-feedback" th:errors="*{nomeExibicao}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="login">Nome de usuário</label>
+                        <input class="form-control" th:classappend="${#fields.hasErrors('login')} ? ' is-invalid'"
+                               id="login" th:field="*{login}" type="text" maxlength="60"
+                               autocomplete="username" required>
+                        <div class="form-text">Use o mesmo nome para entrar depois.</div>
+                        <div class="invalid-feedback" th:errors="*{login}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="senha">Senha</label>
+                        <input class="form-control" th:classappend="${#fields.hasErrors('senha')} ? ' is-invalid'"
+                               id="senha" name="senha" type="password"
+                               autocomplete="new-password" required>
+                        <div class="form-text">Use pelo menos 12 caracteres.</div>
+                        <div class="invalid-feedback" th:errors="*{senha}"></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="confirmacaoSenha">Confirme a senha</label>
+                        <input class="form-control" th:classappend="${#fields.hasErrors('confirmacaoSenha')} ? ' is-invalid'"
+                               id="confirmacaoSenha" name="confirmacaoSenha" type="password"
+                               autocomplete="new-password" required>
+                        <div class="invalid-feedback" th:errors="*{confirmacaoSenha}"></div>
+                    </div>
+
+                    <button class="btn btn-success w-100" type="submit">Criar conta</button>
+                </form>
+
+                <p class="small text-secondary mt-3 mb-0">
+                    Já tem uma conta? <a th:href="@{/login}">Entrar</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

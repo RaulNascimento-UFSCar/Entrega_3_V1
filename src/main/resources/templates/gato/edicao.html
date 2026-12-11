@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo" class="row justify-content-center">
+    <div class="col-12 col-md-9 col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="h2 mb-4">Editar anúncio</h1>
+
+                <form th:action="@{/gatos/{id}/editar(id=${anuncioId})}" th:object="${form}" method="post">
+                    <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+                        <p class="mb-1" th:each="erroGlobal : ${#fields.globalErrors()}"
+                           th:text="${erroGlobal}">Não foi possível atualizar o anúncio.</p>
+                    </div>
+
+                    <th:block th:replace="~{gato/dados-anuncio :: campos}"></th:block>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-success" type="submit">Salvar alterações</button>
+                        <a class="btn btn-outline-secondary" th:href="@{/gatos/meus}">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

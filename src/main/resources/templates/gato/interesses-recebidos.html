@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo">
+    <h1 class="h2"><span th:text="|Solicitações recebidas para ${nome}|">Solicitações recebidas</span></h1>
+    <p th:if="${#lists.isEmpty(solicitacoes)}">Este anúncio ainda não recebeu solicitações.</p>
+    <div th:unless="${#lists.isEmpty(solicitacoes)}" class="table-responsive">
+        <table class="table">
+            <thead><tr><th scope="col">Interessado</th><th scope="col">Data (UTC)</th><th scope="col">Situação</th></tr></thead>
+            <tbody><tr th:each="item : ${solicitacoes}">
+                <td th:text="${item.titulo}"></td>
+                <td th:text="${#temporals.format(item.criadoEm, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${item.encerradoEm == null ? 'Ativa' : 'Encerrada'}"></td>
+            </tr></tbody>
+        </table>
+    </div>
+    <a class="btn btn-outline-secondary" th:href="@{/gatos/meus}">Meus anúncios</a>
+</section>
+</body></html>

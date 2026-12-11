@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo">
+    <h1 class="h2">Contato do responsável</h1>
+    <p class="text-break" th:text="${contato}"></p>
+    <a class="btn btn-outline-secondary" th:href="@{/interesses/meus}">Voltar a meus interesses</a>
+</section>
+</body></html>

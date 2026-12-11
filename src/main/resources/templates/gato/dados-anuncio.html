@@ -1,0 +1,51 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="campos">
+    <div class="mb-3">
+        <label class="form-label" for="nome">Nome do animal</label>
+        <input class="form-control" th:classappend="${#fields.hasErrors('nome')} ? ' is-invalid'"
+               id="nome" th:field="*{nome}" type="text" maxlength="80" required autofocus>
+        <div class="invalid-feedback" th:errors="*{nome}"></div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="especie">Espécie</label>
+        <select class="form-select" th:classappend="${#fields.hasErrors('especie')} ? ' is-invalid'"
+                id="especie" th:field="*{especie}" required>
+            <option value="">Selecione a espécie</option>
+            <option th:each="opcao : ${especies}" th:value="${opcao.name()}"
+                    th:text="#{${'animal.especie.' + opcao.name()}}">Espécie</option>
+        </select>
+        <div class="invalid-feedback" th:errors="*{especie}"></div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="descricao">Descrição</label>
+        <textarea class="form-control" th:classappend="${#fields.hasErrors('descricao')} ? ' is-invalid'"
+                  id="descricao" th:field="*{descricao}" rows="5" maxlength="4000" required></textarea>
+        <div class="form-text">Descreva a personalidade, os cuidados e outras características importantes para a adoção.</div>
+        <div class="invalid-feedback" th:errors="*{descricao}"></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6">
+            <label class="form-label" for="faixaEtaria">Faixa etária <span class="text-secondary">(opcional)</span></label>
+            <select class="form-select" th:classappend="${#fields.hasErrors('faixaEtaria')} ? ' is-invalid'"
+                    id="faixaEtaria" th:field="*{faixaEtaria}">
+                <option value="">Não informada</option>
+                <option value="FILHOTE">Filhote</option>
+                <option value="ADULTO">Adulto</option>
+                <option value="IDOSO">Idoso</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{faixaEtaria}"></div>
+        </div>
+        <div class="col-12 col-sm-6">
+            <label class="form-label" for="sexo">Sexo <span class="text-secondary">(opcional)</span></label>
+            <select class="form-select" th:classappend="${#fields.hasErrors('sexo')} ? ' is-invalid'"
+                    id="sexo" th:field="*{sexo}">
+                <option value="">Não informado</option>
+                <option value="MACHO">Macho</option>
+                <option value="FEMEA">Fêmea</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{sexo}"></div>
+        </div>
+    </div>
+</th:block>

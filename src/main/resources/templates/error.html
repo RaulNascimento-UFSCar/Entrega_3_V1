@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo" class="text-center py-5">
+    <p class="display-6 fw-bold text-success" th:text="${status}">404</p>
+    <h1 class="h2">Não foi possível abrir esta página</h1>
+    <p class="text-secondary" th:text="${mensagem}">Ocorreu um erro.</p>
+    <a class="btn btn-success mt-2" th:href="@{/}">Voltar ao início</a>
+</section>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo" class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+        <a class="link-success text-decoration-none" th:href="@{/}">← Voltar aos animais disponíveis</a>
+
+        <article class="card shadow-sm border-0 mt-3">
+            <div class="row g-0">
+                <div class="col-12 col-md-4">
+                    <a th:if="${temFoto}" th:href="@{/gatos/{id}/foto(id=${gato.id})}"
+                       th:attr="aria-label=|Ampliar foto de ${gato.nome}|">
+                        <img class="img-fluid" th:src="@{/gatos/{id}/foto(id=${gato.id})}" th:alt="|Foto de ${gato.nome}|">
+                        <span class="d-block p-2">Ampliar foto</span>
+                    </a>
+                    <div th:unless="${temFoto}" class="empty-state h-100 d-flex flex-column justify-content-center align-items-center rounded-start p-4">
+                        <span class="display-2" aria-hidden="true">🐾</span>
+                        <span class="small text-secondary text-center">Sem foto</span>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8">
+                    <div class="card-body p-4 p-md-5">
+                        <p class="text-uppercase fw-semibold text-success mb-1">Disponível para adoção</p>
+                        <h1 class="h2 mb-3 text-break" th:text="${gato.nome}">Nome do animal</h1>
+                        <p class="fs-5 text-break" th:text="${gato.descricao}">Descrição do animal.</p>
+
+                        <dl class="row mt-4">
+                            <dt class="col-sm-4">Espécie</dt>
+                            <dd class="col-sm-8" th:text="#{${'animal.especie.' + gato.especie.name()}}">Gato</dd>
+                            <dt class="col-sm-4" th:if="${gato.faixaEtaria != null}">Faixa etária</dt>
+                            <dd class="col-sm-8" th:if="${gato.faixaEtaria != null}"
+                                th:text="#{${'animal.faixaEtaria.' + gato.faixaEtaria.name()}}">Adulto</dd>
+                            <dt class="col-sm-4" th:if="${gato.sexo != null}">Sexo</dt>
+                            <dd class="col-sm-8" th:if="${gato.sexo != null}"
+                                th:text="#{${'animal.sexo.' + gato.sexo.name()}}">Fêmea</dd>
+                            <dt class="col-sm-4">Responsável</dt>
+                            <dd class="col-sm-8 mb-0" th:text="${gato.responsavel}">Nome público</dd>
+                        </dl>
+                        <p class="small text-secondary mt-4 mb-0">
+                            O contato do responsável é privado.
+                        </p>
+                        <p class="mb-1" th:text="|Interesses ativos: ${ocupacao.ativos()}|"></p>
+                        <p class="mb-1" th:text="|Vagas restantes: ${ocupacao.vagasRestantes()}|"></p>
+                        <p class="fw-semibold" th:if="${ocupacao.vagasRestantes() == 0}">Todas as vagas estão ocupadas.</p>
+                        <a th:if="${ocupacao.vagasRestantes() > 0}" class="btn btn-success mt-3" th:href="@{/gatos/{id}/interesse(id=${gato.id})}">Tenho interesse em adotar</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+</body>
+</html>

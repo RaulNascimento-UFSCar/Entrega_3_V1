@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina(~{::corpo})}">
+<body>
+<section th:fragment="corpo" class="card card-body">
+    <h1 class="h2" th:text="|Registrar interesse em adotar ${nome}?|">Confirmar interesse</h1>
+    <p>Ao confirmar, você ocupa uma vaga de interesse neste anúncio. O registro não garante a adoção.</p>
+    <form method="post" th:action="@{/gatos/{id}/interesse(id=${anuncioId})}">
+        <button class="btn btn-success" type="submit">Confirmar interesse</button>
+        <a class="btn btn-outline-secondary" th:href="@{/gatos/{id}(id=${anuncioId})}">Voltar à ficha</a>
+    </form>
+</section>
+</body></html>

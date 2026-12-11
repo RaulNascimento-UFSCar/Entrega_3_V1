@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:fragment="pagina(conteudo)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Encontre animais que procuram um novo lar.">
+    <link rel="icon" th:href="@{/favicon.ico}">
+    <title th:text="${titulo} ?: #{site.nome}">Adoção de Animais</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.7/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: cabecalho}"></div>
+<main class="container py-5" id="conteudo">
+    <div th:replace="~{fragments/alert :: alertas}"></div>
+    <section th:replace="${conteudo}"></section>
+</main>
+<div th:replace="~{fragments/footer :: rodape}"></div>
+</body>
+</html>

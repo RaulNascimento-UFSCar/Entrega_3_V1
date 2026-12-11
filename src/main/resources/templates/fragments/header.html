@@ -1,0 +1,21 @@
+<header xmlns:th="http://www.thymeleaf.org" th:fragment="cabecalho">
+    <nav class="navbar navbar-expand bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success" th:href="@{/}" th:text="#{site.nome}">Adoção de Animais</a>
+            <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
+                <a class="btn btn-outline-success btn-sm" th:href="@{/gatos/meus}">Meus anúncios</a>
+                <a class="btn btn-success btn-sm" th:href="@{/gatos/novo}">Anunciar animal</a>
+                <a class="btn btn-outline-success btn-sm" th:if="${usuarioLogado}" th:href="@{/interesses/meus}">Meus interesses</a>
+                <a class="btn btn-outline-success btn-sm" th:if="${usuarioLogado}" th:href="@{/perfil}">Meu perfil</a>
+                <a class="btn btn-outline-success btn-sm" th:if="${moderador}" th:href="@{/admin}">Moderação</a>
+                <span class="badge rounded-pill text-bg-success" role="status" aria-label="Você está conectado"
+                      th:if="${usuarioLogado}">✓ Conectado</span>
+                <form class="d-inline" th:if="${usuarioLogado}" th:action="@{/logout}" method="post">
+                    <button class="btn btn-outline-secondary btn-sm" type="submit">Sair</button>
+                </form>
+                <a class="btn btn-outline-success btn-sm" th:href="@{/login}" th:unless="${usuarioLogado}">Entrar</a>
+                <a class="btn btn-success btn-sm" th:href="@{/usuarios/cadastro}" th:unless="${usuarioLogado}">Criar conta</a>
+            </div>
+        </div>
+    </nav>
+</header>
